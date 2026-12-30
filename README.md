@@ -1,4 +1,4 @@
-# Process Manager Simulation
+# ProModerator
 
 An Operating Systems academic project in C. It simulates how an OS manages
 processes: creation, PCBs, state changes, context switching and termination.
@@ -17,14 +17,14 @@ Without make:
 
 ## Files
 
-| Module | Responsibility |
-|---|---|
-| `main.c` | Menu loop |
-| `process` | Process table, creation, listing, input helpers |
-| `pcb` | PCB structure, initialization, display |
-| `state` | State names, valid transitions, state changes |
-| `context_switch` | Simulated CPU, save/restore, manual switch |
-| `process_control` | Termination |
+| Module            | Responsibility                                  |
+| ----------------- | ----------------------------------------------- |
+| `main.c`          | Menu loop                                       |
+| `process`         | Process table, creation, listing, input helpers |
+| `pcb`             | PCB structure, initialization, display          |
+| `state`           | State names, valid transitions, state changes   |
+| `context_switch`  | Simulated CPU, save/restore, manual switch      |
+| `process_control` | Termination                                     |
 
 ## Process states
 
