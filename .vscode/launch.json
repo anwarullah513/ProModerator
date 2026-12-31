@@ -8,11 +8,35 @@
       "program": "${workspaceFolder}/process_manager.exe",
       "args": [],
       "cwd": "${workspaceFolder}",
-      "environment": [{ "name": "PATH", "value": "C:/msys64/ucrt64/bin;${env:PATH}" }],
+      "environment": [
+        {
+          "name": "PATH",
+          "value": "C:/msys64/ucrt64/bin;${env:PATH}"
+        }
+      ],
       "externalConsole": true,
       "MIMode": "gdb",
       "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
       "preLaunchTask": "build"
+    },
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "cppdbg",
+      "request": "launch",
+      "args": [],
+      "stopAtEntry": false,
+      "externalConsole": true,
+      "cwd": "d:/3rd Semester/OS lab/ProModerator",
+      "program": "d:/3rd Semester/OS lab/ProModerator/build/Debug/outDebug",
+      "MIMode": "gdb",
+      "miDebuggerPath": "gdb",
+      "setupCommands": [
+        {
+          "description": "Enable pretty-printing for gdb",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ]
     }
   ]
 }

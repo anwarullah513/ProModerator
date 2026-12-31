@@ -3,8 +3,7 @@
 #include "process.h"
 #include "state.h"
 
-/* The simulated CPU. It only holds meaningful values while a process is
-   RUNNING; every restore overwrites it completely. */
+/* The simulated CPU */
 typedef struct {
     int programCounter;
     int registers[NUM_REGISTERS];
@@ -27,11 +26,12 @@ void simulateExecution(const PCB *pcb)
 {
     int i;
 
-    /* Made-up but predictable changes, different for each process. */
     cpu.programCounter += 4;
+
     for (i = 0; i < NUM_REGISTERS; i++) {
         cpu.registers[i] += pcb->pid * 10 + i;
     }
+
     printf("\n[CPU] PID %d executed some instructions:\n", pcb->pid);
     printContext(cpu.programCounter, cpu.registers);
 }
@@ -41,9 +41,11 @@ void saveContext(PCB *pcb)
     int i;
 
     pcb->programCounter = cpu.programCounter;
+
     for (i = 0; i < NUM_REGISTERS; i++) {
         pcb->registers[i] = cpu.registers[i];
     }
+
     printf("[SAVE] CPU -> PCB of PID %d:\n", pcb->pid);
     printContext(pcb->programCounter, pcb->registers);
 }
@@ -53,13 +55,16 @@ void restoreContext(const PCB *pcb)
     int i;
 
     cpu.programCounter = pcb->programCounter;
+
     for (i = 0; i < NUM_REGISTERS; i++) {
         cpu.registers[i] = pcb->registers[i];
     }
+
     printf("\n[RESTORE] PCB of PID %d -> CPU:\n", pcb->pid);
     printContext(cpu.programCounter, cpu.registers);
 }
 
+/* Update a register of the currently running process */
 void updateCPURegister(void)
 {
     Process *running = findRunningProcess();
@@ -72,21 +77,25 @@ void updateCPURegister(void)
 
     printf("CPU registers of PID %d (%s):\n",
            running->pcb.pid, running->name);
+
     printContext(cpu.programCounter, cpu.registers);
 
     index = readInt("Enter register number (0-3): ");
+
     if (index < 0 || index >= NUM_REGISTERS) {
         printf("Error: invalid register number.\n");
         return;
     }
+
     cpu.registers[index] = readInt("Enter new value: ");
 
     printf("R%d updated:\n", index);
     printContext(cpu.programCounter, cpu.registers);
+
     printf("The PCB is updated when this process leaves the CPU.\n");
 }
 
-/* List READY processes and return how many there are. */
+/* List READY processes */
 static int listReadyProcesses(void)
 {
     int i;
@@ -97,14 +106,20 @@ static int listReadyProcesses(void)
             if (count == 0) {
                 printf("\nREADY processes:\n");
             }
-            printf("  PID %d  %s  (priority %d)\n", processes[i].pcb.pid,
-                   processes[i].name, processes[i].pcb.priority);
+
+            printf("  PID %d  %s  (priority %d)\n",
+                   processes[i].pcb.pid,
+                   processes[i].name,
+                   processes[i].pcb.priority);
+
             count++;
         }
     }
+
     return count;
 }
 
+/* Perform context switching */
 void performContextSwitch(void)
 {
     Process *oldProcess = findRunningProcess();
@@ -123,13 +138,15 @@ void performContextSwitch(void)
         return;
     }
 
-    /* Check the choice BEFORE touching the running process. */
     pid = readInt("Enter PID to switch to: ");
+
     newProcess = findProcess(pid);
+
     if (newProcess == NULL) {
         printf("Error: no process with PID %d.\n", pid);
         return;
     }
+
     if (newProcess->pcb.state != READY) {
         printf("Error: PID %d is %s, not READY.\n",
                pid, getStateName(newProcess->pcb.state));
@@ -137,19 +154,24 @@ void performContextSwitch(void)
     }
 
     printf("\n========== CONTEXT SWITCH ==========\n");
+
     if (oldProcess != NULL) {
-        setProcessState(oldProcess, READY);     /* save */
+        setProcessState(oldProcess, READY);
     }
-    setProcessState(newProcess, RUNNING);       /* restore */
+
+    setProcessState(newProcess, RUNNING);
 
     printf("\n");
+
     if (oldProcess != NULL) {
         printf("Old process: PID %d (%s): RUNNING -> READY\n",
                oldProcess->pcb.pid, oldProcess->name);
     } else {
         printf("Old process: none\n");
     }
+
     printf("New process: PID %d (%s): READY -> RUNNING\n",
            newProcess->pcb.pid, newProcess->name);
+
     printf("====================================\n");
 }

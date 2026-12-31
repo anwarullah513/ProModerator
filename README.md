@@ -1,3 +1,4 @@
+
 # ProModerator
 
 An Operating Systems academic project in C. It simulates how an OS manages
@@ -6,9 +7,9 @@ It is a simulation only; no real processes or CPU registers are touched.
 
 ## Build and run
 
-    install MSYS2
-    pacman -S mingw-w64-ucrt-x86_64-gcc     #gcc insatalling
-    pacman -S make    # make installing
+    Install MSYS2
+    pacman -S mingw-w64-ucrt-x86_64-gcc
+    pacman -S make
     make          # build
     make run      # build and run
     make clean    # remove the program
