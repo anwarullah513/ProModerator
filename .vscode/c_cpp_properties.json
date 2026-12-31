@@ -1,0 +1,12 @@
+{
+  "configurations": [
+    {
+      "name": "UCRT64",
+      "includePath": ["${workspaceFolder}/include"],
+      "compilerPath": "C:/msys64/ucrt64/bin/gcc.exe",
+      "cStandard": "c99",
+      "intelliSenseMode": "windows-gcc-x64"
+    }
+  ],
+  "version": 4
+}
