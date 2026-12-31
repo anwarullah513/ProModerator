@@ -60,6 +60,35 @@ void restoreContext(const PCB *pcb)
     printContext(cpu.programCounter, cpu.registers);
 }
 
+<<<<<<< HEAD
+=======
+void updateCPURegister(void)
+{
+    Process *running = findRunningProcess();
+    int index;
+
+    if (running == NULL) {
+        printf("Error: no process is RUNNING (CPU is idle).\n");
+        return;
+    }
+
+    printf("CPU registers of PID %d (%s):\n",
+           running->pcb.pid, running->name);
+    printContext(cpu.programCounter, cpu.registers);
+
+    index = readInt("Enter register number (0-3): ");
+    if (index < 0 || index >= NUM_REGISTERS) {
+        printf("Error: invalid register number.\n");
+        return;
+    }
+    cpu.registers[index] = readInt("Enter new value: ");
+
+    printf("R%d updated:\n", index);
+    printContext(cpu.programCounter, cpu.registers);
+    printf("The PCB is updated when this process leaves the CPU.\n");
+}
+
+>>>>>>> origin/master
 /* List READY processes and return how many there are. */
 static int listReadyProcesses(void)
 {

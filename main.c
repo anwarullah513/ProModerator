@@ -15,7 +15,12 @@ static void showMenu(void)
     printf("4. Change Process State\n");
     printf("5. Perform Context Switch\n");
     printf("6. Terminate Process\n");
+<<<<<<< HEAD
     printf("7. Exit\n");
+=======
+    printf("7. Update CPU Registers\n");
+    printf("8. Exit\n");
+>>>>>>> origin/master
     printf("\n=================================\n");
 }
 
@@ -47,6 +52,7 @@ int main(void)
             terminateProcess(readInt("Enter PID: "));
             break;
         case 7:
+<<<<<<< HEAD
             printf("Goodbye!\n");
             break;
         default:
@@ -54,6 +60,18 @@ int main(void)
             break;
         }
     } while (choice != 7);
+=======
+            updateCPURegister();
+            break;
+        case 8:
+            printf("Goodbye!\n");
+            break;
+        default:
+            printf("Invalid choice. Please enter 1 to 8.\n");
+            break;
+        }
+    } while (choice != 8);
+>>>>>>> origin/master
 
     return 0;
 }
