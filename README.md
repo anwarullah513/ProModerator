@@ -58,9 +58,3 @@ If the CPU is idle, the chosen process is simply dispatched.
   shown above.
 - Terminated processes stay in the table. PIDs are never reused, and the
   table holds 100 processes in total per run.
-
-## Sample session
-
-Create two processes, then: change PID 1 to READY, PID 2 to READY, use
-Context Switch to run PID 1, switch to PID 2, then switch back to PID 1.
-PID 1 gets back exactly the PC and registers that were saved for it.
