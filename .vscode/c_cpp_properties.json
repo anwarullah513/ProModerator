@@ -1,11 +1,14 @@
 {
   "configurations": [
     {
-      "name": "UCRT64",
-      "includePath": ["${workspaceFolder}/include"],
-      "compilerPath": "C:/msys64/ucrt64/bin/gcc.exe",
-      "cStandard": "c99",
-      "intelliSenseMode": "windows-gcc-x64"
+      "name": "windows-gcc-x64",
+      "includePath": [
+        "${workspaceFolder}/**"
+      ],
+      "compilerPath": "D:/epic games/msys2/ucrt64/bin/gcc.exe",
+      "cStandard": "${default}",
+      "intelliSenseMode": "windows-gcc-x64",
+      "cppStandard": "${default}"
     }
   ],
   "version": 4

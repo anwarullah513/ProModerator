@@ -9,14 +9,14 @@ static void showMenu(void)
     printf("\n=================================\n");
     printf("          PROCESS MANAGER\n");
     printf("=================================\n\n");
-    printf("1. Create Process\n");
-    printf("2. View All Processes\n");
-    printf("3. View Process PCB\n");
-    printf("4. Change Process State\n");
-    printf("5. Perform Context Switch\n");
-    printf("6. Terminate Process\n");
-    printf("7. Update CPU Registers\n");
-    printf("8. Exit\n");
+    printf("1. Create Process.\n");
+    printf("2. View All Processes.\n");
+    printf("3. View Process PCB.\n");
+    printf("4. Change Process State.\n");
+    printf("5. Perform Context Switch.\n");
+    printf("6. Terminate Process.\n");
+    printf("7. Update CPU Registers.\n");
+    printf("8. Exit.\n");
     printf("\n=================================\n");
 }
 
